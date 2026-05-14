@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio - Projects</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav" role="banner">
+    <div class="container nav-inner">
+      <div class="brand" aria-label="Brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>My Portfolio</span>
+      </div>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html" aria-current="page">Projects</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section" aria-label="Projects">
+      <h2>Projects</h2>
+    
+      <div class="project-grid">
+        <article class="project">
+          <h3>Network Testing (ICT Attachment)</h3>
+          <p>Testing LAN connections and checking network performance.</p>
+          <div class="tags">
+            <span class="tag">Network</span>
+            <span class="tag">LAN Cabling</span>
+            <span class="tag">Diagnostics</span>
+          </div>
+
+          <div style="margin-top:14px" class="card">
+            <h4 style="margin:0 0 8px;font-size:1rem">Image/Evidence</h4>
+            <p style="margin:0 0 10px;color:var(--muted)">Add your photo here.</p>
+            <div class="evidence-box">
+              <img
+                src="images/network1.jpg"
+                alt="Network testing evidence"
+                style="width:100%;border-radius:12px;border:1px solid rgba(255,255,255,0.08);display:block;"
+              />
+            </div>
+          </div>
+        </article>
+
+        <article class="project">
+          <h3>Computer Diagnosis & Repair</h3>
+          <p>Diagnosing issues and performing basic fixes/maintenance.</p>
+          <div class="tags">
+            <span class="tag">PC/Laptop</span>
+            <span class="tag">Troubleshooting</span>
+            <span class="tag">Maintenance</span>
+          </div>
+
+          <div style="margin-top:14px" class="card">
+            <h4 style="margin:0 0 8px;font-size:1rem">Image/Evidence</h4>
+            <p style="margin:0 0 10px;color:var(--muted)">Add your photo here.</p>
+            <div class="evidence-box">
+              <img
+                src="images/repair1.jpg"
+                alt="Computer diagnosis evidence"
+                style="width:100%;border-radius:12px;border:1px solid rgba(255,255,255,0.08);display:block;"
+              />
+            </div>
+          </div>
+        </article>
+
+        <article class="project">
+          <h3>C Programming (ICT Skills)</h3>
+          <p>Simple C programs used during learning/attachment tasks.</p>
+          <div class="tags">
+            <span class="tag">C Programming</span>
+            <span class="tag">Algorithms</span>
+            <span class="tag">Practice</span>
+          </div>
+
+          <div style="margin-top:14px" class="card">
+            <h4 style="margin:0 0 8px;font-size:1rem">Image/Evidence</h4>
+            <p style="margin:0 0 10px;color:var(--muted)">Add your screenshot here.</p>
+            <div class="evidence-box">
+              <img
+                src="images/cprog1.jpg"
+                alt="C programming evidence"
+                style="width:100%;border-radius:12px;border:1px solid rgba(255,255,255,0.08);display:block;"
+              />
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Projects footer" style="padding-top:0">
+      <div class="card">
+        <h3 style="margin-top:0">Want to add more?</h3>
+        <p style="margin:0;color:var(--muted)">Add more cards or replace the placeholders with your real content.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" aria-label="Footer">
+    <div>© <span id="year"></span> Paul Kimani. Built with HTML & CSS.</div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+

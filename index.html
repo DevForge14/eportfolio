@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Paul Kimani - ICT technician portfolio" />
+  <link rel="icon" href="favicon.ico" />
+</head>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio - Home</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav" role="banner">
+    <div class="container nav-inner">
+      <div class="brand" aria-label="Brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>My Portfolio</span>
+      </div>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-label="Hero">
+      <div class="hero-grid">
+        <div>
+          <h1 class="h-title">Hi, I'm <span style="color:var(--text)">Paul Kimani</span></h1>
+          <p class="h-sub">I support ICT systems by repairing computers, setting up networks, and assisting users.</p>
+
+
+          <div class="badges" aria-label="Highlights">
+            <span class="badge">ICT Technician</span>
+            <span class="badge">Network Setup</span>
+            <span class="badge">PC/Laptop Repair</span>
+            <span class="badge">C Programming</span>
+          </div>
+
+          <div class="cta-row" style="margin-top:22px">
+            <a class="btn primary" href="projects.html">View Projects</a>
+            <a class="btn" href="about.html">About Me</a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Quick info">
+          <h3>Quick Info</h3>
+          <p><strong>Name:</strong> Paul Kimani</p>
+          <p><strong>Admission:</strong> 45066</p>
+          <p><strong>Location:</strong> Kiambu</p>
+          <p><strong>Email:</strong> mbuthiap701@gmail.com</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Intro">
+      <h2>What I do</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin:0 0 8px">Build clean interfaces</h3>
+          <p style="margin:0;color:var(--muted)">I create responsive, accessible web pages using HTML, CSS, and JavaScript.</p>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 8px">Ship projects</h3>
+          <p style="margin:0;color:var(--muted)">From idea to deployment: planning, implementation, and improvement.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" aria-label="Footer">
+    <div>© <span id="year"></span> Paul kimani. Built with HTML & CSS.</div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+

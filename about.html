@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio - About</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav" role="banner">
+    <div class="container nav-inner">
+      <div class="brand" aria-label="Brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>My Portfolio</span>
+      </div>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html" aria-current="page">About</a>
+        <a href="projects.html">Projects</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section" aria-label="About section">
+      <h2>About Me</h2>
+      <div class="grid-2" style="align-items:start">
+        <div class="card">
+          <p style="margin:0;color:var(--muted)">
+            I support ICT systems by fixing computers, setting up networks, installing software/OS, and helping users.
+          </p>
+          <div style="margin-top:16px" class="card">
+            <h3 style="margin:0 0 8px">What I do</h3>
+            <div class="tags" aria-label="ICT skills">
+              <span class="tag">Troubleshooting</span>
+              <span class="tag">PC/Laptop Repair</span>
+              <span class="tag">Network Setup</span>
+              <span class="tag">OS Installation</span>
+              <span class="tag">Printers Setup</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 10px">Experience</h3>
+          <ul class="list">
+            <li><strong>2024 - Present:</strong> Web developer / Student projects</li>
+            <li><strong>2025 - 2026:</strong> Built small websites and practice apps</li>
+            <li><strong>2026 - present:</strong> Learned basics of programming </li>
+          </ul>
+
+          <div style="margin-top:16px" class="card">
+            <h3 style="margin:0 0 10px">Education</h3>
+            <p style="margin:0;color:var(--muted)">Building expertise through ongoing studies.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Contact call to action" style="padding-top:0">
+      <div class="card">
+        <h2 style="margin-top:0">Let’s work together</h2>
+        <p style="margin:0 0 16px;color:var(--muted)">Send me an email or check my projects.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="mailto:you@example.com">Email Me</a>
+          <a class="btn" href="projects.html">See Projects</a>
+        </div>
+      </div>
+    </section>
+  </main>
+ <footer class="footer" aria-label="Footer">
+    <div>© <span id="name"></span>Paul Kimani. Built with HTML & CSS.</div>
+  </footer>
+
+  <script>
+    // Footer name is static in this footer.
+  </script>
+</body>
+</html>
+

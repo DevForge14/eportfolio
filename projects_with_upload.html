@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio - Projects (Add Images)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav" role="banner">
+    <div class="container nav-inner">
+      <div class="brand" aria-label="Brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>My Portfolio</span>
+      </div>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects_with_upload.html" aria-current="page">Projects</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section" aria-label="Projects">
+      <h2>Projects</h2>
+      <p style="margin:0 0 18px;color:var(--muted)">
+        Use the upload boxes to add your evidence pictures from your PC.
+        (Images will display instantly; if you refresh, you can re-upload.)
+      </p>
+
+      <div class="project-grid">
+        <article class="project">
+          <h3>Network Testing (ICT Attachment)</h3>
+          <p>Testing LAN connections and checking network performance.</p>
+          <div class="tags">
+            <span class="tag">Network</span>
+            <span class="tag">LAN Cabling</span>
+            <span class="tag">Diagnostics</span>
+          </div>
+
+          <div style="margin-top:14px" class="card">
+            <h4 style="margin:0 0 8px;font-size:1rem">Evidence Images</h4>
+            <p style="margin:0 0 10px;color:var(--muted)">Upload 1 or more photos.</p>
+            <input type="file" accept="image/*" multiple data-preview-for="network" />
+            <div class="evidence-grid" data-preview-grid="network" style="margin-top:12px;display:grid;grid-template-columns:1fr;gap:10px;"></div>
+          </div>
+        </article>
+
+        <article class="project">
+          <h3>Computer Diagnosis & Repair</h3>
+          <p>Diagnosing issues and performing basic fixes/maintenance.</p>
+          <div class="tags">
+            <span class="tag">PC/Laptop</span>
+            <span class="tag">Troubleshooting</span>
+            <span class="tag">Maintenance</span>
+          </div>
+
+          <div style="margin-top:14px" class="card">
+            <h4 style="margin:0 0 8px;font-size:1rem">Evidence Images</h4>
+            <p style="margin:0 0 10px;color:var(--muted)">Upload 1 or more photos.</p>
+            <input type="file" accept="image/*" multiple data-preview-for="repair" />
+            <div class="evidence-grid" data-preview-grid="repair" style="margin-top:12px;display:grid;grid-template-columns:1fr;gap:10px;"></div>
+          </div>
+        </article>
+
+        <article class="project">
+          <h3>C Programming (ICT Skills)</h3>
+          <p>Simple C programs used during learning/attachment tasks.</p>
+          <div class="tags">
+            <span class="tag">C Programming</span>
+            <span class="tag">Algorithms</span>
+            <span class="tag">Practice</span>
+          </div>
+
+          <div style="margin-top:14px" class="card">
+            <h4 style="margin:0 0 8px;font-size:1rem">Evidence Images</h4>
+            <p style="margin:0 0 10px;color:var(--muted)">Upload screenshots/outputs.</p>
+            <input type="file" accept="image/*" multiple data-preview-for="cprog" />
+            <div class="evidence-grid" data-preview-grid="cprog" style="margin-top:12px;display:grid;grid-template-columns:1fr;gap:10px;"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Hint" style="padding-top:0">
+      <div class="card">
+        <h3 style="margin-top:0">Tip</h3>
+        <p style="margin:0;color:var(--muted)">
+          Upload images, then take screenshots if you want to keep a static portfolio for printing/submission.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" aria-label="Footer">
+    <div>© <span id="year"></span> Paul Kimani. Built with HTML & CSS.</div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function clearGrid(gridEl){
+      while(gridEl.firstChild) gridEl.removeChild(gridEl.firstChild);
+    }
+
+    function createImgCard(src, fileName){
+      const wrap = document.createElement('div');
+      wrap.style.border = '1px solid rgba(255,255,255,0.08)';
+      wrap.style.borderRadius = '12px';
+      wrap.style.overflow = 'hidden';
+      wrap.style.background = 'rgba(255,255,255,0.03)';
+
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = fileName || 'evidence image';
+      img.style.width = '100%';
+      img.style.display = 'block';
+
+      const caption = document.createElement('div');
+      caption.textContent = fileName || '';
+      caption.style.padding = '10px 12px';
+      caption.style.color = 'rgba(232,238,252,0.85)';
+      caption.style.fontSize = '0.9rem';
+      caption.style.whiteSpace = 'nowrap';
+      caption.style.overflow = 'hidden';
+      caption.style.textOverflow = 'ellipsis';
+
+      wrap.appendChild(img);
+      if(fileName){ wrap.appendChild(caption); }
+      return wrap;
+    }
+
+    const inputs = document.querySelectorAll('input[type="file"][data-preview-for]');
+    inputs.forEach(input => {
+      input.addEventListener('change', (e) => {
+        const key = input.getAttribute('data-preview-for');
+        const grid = document.querySelector('[data-preview-grid="' + key + '"]');
+        if(!grid) return;
+        clearGrid(grid);
+
+        const files = Array.from(e.target.files || []);
+        files.forEach(file => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            grid.appendChild(createImgCard(reader.result, file.name));
+          };
+          reader.readAsDataURL(file);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
+
